@@ -15,6 +15,10 @@ Last month I wrote about [how AeroFlow gives AI coding agents its standards](/si
 
 Since then the three services have adopted it, the first weekly bump has run, and a few of the "not done yet" items from that post are done. So this post is about how it works in practice: what the workflow actually checks, and in particular how I check that a repo is still using the **default** skills rather than quietly dropping them.
 
+![Diagram: the platform-owned agent-skills v0.2.1 repo, with default-set.txt, and aeroflow-workflows v0.7.0 feed a service repo's .agent-skills.yaml pin and its synced .claude/skills/aeroflow-* copy. On every pull request, check 1 compares that copy with default-set.txt minus exclude, and a note says it trusts .agent-skills.yaml and never reads AGENTS.md. Check 2, build-and-test, guards the code with the ServiceDefaults analysers and the observability, health and domain purity tests. A dashed box shows that changing the pin or AGENTS.md is left to review.](/site-customer/images/engineering/agent-skills-in-practice/agent-skills-checks.svg)
+
+*How the platform source, a service repo and the two pull request checks fit together. The editable source is [`agent-skills-checks.excalidraw`](/site-customer/images/engineering/agent-skills-in-practice/agent-skills-checks.excalidraw).*
+
 ## Where things stand now
 
 - [`svc-gate-allocation`](https://github.com/aeroflow-air/svc-gate-allocation/pull/22), [`svc-baggage-reclaim`](https://github.com/aeroflow-air/svc-baggage-reclaim/pull/17) and [`svc-flight-status`](https://github.com/aeroflow-air/svc-flight-status/pull/17) adopted the skills, `AGENTS.md`, CODEOWNERS and the domain purity tests on 22 November.
